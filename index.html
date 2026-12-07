@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>KILLPRINT</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    min-height:100vh;
+    background:#050505;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-family:'Orbitron',sans-serif;
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(255,255,255,.018) 4px);
+    pointer-events:none;
+}
+.logo{
+    position:relative;
+    color:#B52230;
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(3rem,12vw,9rem);
+    font-weight:900;
+    letter-spacing:.12em;
+    text-align:center;
+    text-shadow:0 0 8px rgba(181,34,48,.8),0 0 25px rgba(181,34,48,.55),0 0 70px rgba(181,34,48,.3);
+    animation:flicker 5s infinite;
+}
+.logo::before,.logo::after{
+    content:attr(data-text);
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+.logo::before{
+    color:#ff334b;
+    animation:glitch1 4s infinite;
+}
+.logo::after{
+    color:#720d1c;
+    animation:glitch2 3s infinite;
+}
+@keyframes flicker{
+    0%,94%,96%,98%,100%{opacity:1}
+    95%{opacity:.75}
+    97%{opacity:.9}
+}
+@keyframes glitch1{
+    0%,91%,93%,100%{clip-path:inset(0 0 100% 0);transform:translateX(0)}
+    92%{clip-path:inset(20% 0 60% 0);transform:translateX(-5px)}
+}
+@keyframes glitch2{
+    0%,87%,89%,100%{clip-path:inset(100% 0 0 0);transform:translateX(0)}
+    88%{clip-path:inset(65% 0 15% 0);transform:translateX(5px)}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+    <h1 class="logo" data-text="KILLPRINT">KILLPRINT</h1>
+</body>
+</html>
